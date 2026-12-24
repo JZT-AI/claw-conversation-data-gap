@@ -42,7 +42,7 @@ document.querySelectorAll('.analyze').forEach((b,j)=>b.setAttribute('aria-presse
 $('panel').innerHTML=`<header class=flex><span class=icon>${icon(0)}</span><span class=fill>会话分析</span><small>第${t.num}轮</small><button id=close aria-label="关闭分析" onclick="hide()">×</button></header>
 <div class=card><div class="pad flex"><span class=icon>${icon(2)}</span><div><b>用户原始消息</b><br>${t.q}</div></div><div class=pad><div class=flex><span class=icon>${icon(1)}</span><b>Agent 回复消息</b><small>${t.time}</small></div><div class=reply>${t.a}</div></div></div>
 <div class=card><div class=pad><b>${icon(3)}决策依据</b><p>${t.why}</p></div><div class=pad><b>${icon(4)}引用的事实</b><ul class=facts><li>${t.f}</li></ul></div>
-<div class=pad><b>${icon(6)}数据问题及数据服务机会</b>${t.signals.map(([label,kind,what,use])=>`<div class=signal>${tag(label)}<span class=kind>${kind}</span><p><span class=key>${label===O?'建议补充':'疑点'}</span>　${what}</p><p><span class=key>${label===O?'数据用途':'核查方向'}</span>　${use}</p></div>`).join('')||'<p>'+t.note+'</p>'}</div></div>
+<div class=pad><b>${icon(6)}数据问题及服务机会</b>${t.signals.map(([label,kind,what,use])=>`<div class=signal>${tag(label)}<span class=kind>${kind}</span><p><span class=key>${label===O?'建议补充':'疑点'}</span>　${what}</p><p><span class=key>${label===O?'数据用途':'核查方向'}</span>　${use}</p></div>`).join('')||'<p>'+t.note+'</p>'}</div></div>
 <details class="pad card"><summary>执行记录</summary>Agent 版本　${t.version}</details>`
 $('panel').scrollTop=0}
 function hide(){$('app').classList.add('hide');$('panel').innerHTML='';document.querySelectorAll('.analyze').forEach(b=>b.setAttribute('aria-pressed','false'))}
